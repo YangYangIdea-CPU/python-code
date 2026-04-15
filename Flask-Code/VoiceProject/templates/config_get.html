@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音测试web平台 | 测试配置</title>
+</head>
+<body>
+    <div id="top">
+        <nav>
+            <a href="index"> 首页 </a>
+            <a href="upload"> 上传数据集 </a>
+            <a href="config_page"> 测试配置 </a>
+            <a href="history_results "> 历史结果 </a>
+        </nav>
+    </div>
+
+    <h1>测试配置页</h1>
+    <h3>目前已上传{{num}}条数据集</h3>
+    <hr>
+    <div id="myform">
+        <form method="post">
+            {{ form.csrf_token() }}
+            {{ form.number.label }} {{ form.number }}
+            {{ form.round_test.label }} {{ form.round_test }}
+            {{ form.kind.label }} {{ form.kind }}
+            {{ form.submit }}
+        </form>
+    </div>
+
+    {%for message in get_flashed_messages()%}
+    <ul>
+        <li> <span style="color:red"> {{message}} </span> </li>
+    </ul>
+    {%endfor%}
+
+    <a href="wenet_page">WeNet识别</a>
+
+    <ol>
+        <li> 选取识别文件数量不要超于10！！！</li>
+        <li> 识别次数也不要超于10</li>
+        <li>
+            当前可以使用模型
+            <table >
+                <tr>
+                    <td> 模型 </td>
+                    <td> 介绍</td>
+                </tr>
+                <tr>
+                    <td> 模型A </td>
+                    <td> 识别率低 </td>
+                </tr>
+                <tr>
+                    <td> 模型B </td>
+                    <td> 识别率高</td>
+                </tr>
+                <tr>
+                    <td> 模型C </td>
+                    <td> 同模型A </td>
+                </tr>
+                <tr>
+                    <td> 模型D </td>
+                    <td> 同模型B </td>
+                </tr>
+            </table>
+        </li>
+    </ol>
+</body>
+</html>

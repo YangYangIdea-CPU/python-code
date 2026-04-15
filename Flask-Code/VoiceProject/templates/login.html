@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>语音测试web平台 | 用户登录</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename = 'css/login.css') }}">
+</head>
+
+<body>
+    <div class="box">
+        <h2>基于特定人语音识别测试Web平台</h2>
+        <h2>Login</h2>
+        <form method="post">
+            {{ form.csrf_token() }}
+            <table>
+                <tr>
+                    <td>{{ form.username.label }}</td>
+                    <td>{{ form.username }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.password.label }}</td>
+                    <td>{{ form. password }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.submit }}</td>
+                </tr>
+            </table>
+        </form>
+        {%for message in get_flashed_messages()%}
+        <b> <span style="color:red;"> {{message}} </span></b>
+        {%endfor%}
+    </div>
+
+</body>
+
+</html>

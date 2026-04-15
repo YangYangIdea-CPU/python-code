@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>语音测试web平台 | 数据集管理</title>
+    <style>
+        #train {
+            width: 50%;
+            background-color: aqua;
+            border: 1px solid red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index"> 首页 </a>
+        <a href="upload"> 上传数据集 </a>
+        <a href="config_page"> 测试配置 </a>
+        <a href="history_results "> 历史结果 </a>
+    </nav>
+
+    <div>
+        <h2> 数据集上传 </h2>
+        <form method="POST" action="" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            {{ form.file(multiple="multiple")}}
+            {% for error in form.file.errors %}
+            <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+            {{ form.submit }}
+        </form>
+    </div>
+
+    {%for message in get_flashed_messages()%}
+    <ul>
+        <li> <span style="color:red"> {{message}} </span> </li>
+    </ul>
+    {%endfor%}
+    <ul>
+        <li>请上传.mp3、.wav类型文件， 注意文件大小</li>
+    </ul>
+    <hr>
+    <h2> 数据集查看</h2>
+    <b> 共有数据集{{n}}条</b>
+    <div style="height:450px;width:1100px;overflow:auto;white-space: nowrap;background:#EEEEEE;">
+        <table>
+            {% for f in files %}
+            <tr>
+                <td> {{f}} </td>
+                <td> <a href="{{ url_for('play', filename=f)}}"> 播放 </a> </td>
+                <td> <a href="{{ url_for('delete_files', filename=f)}}"> 删除 </a> </td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+</body>
+
+</html>

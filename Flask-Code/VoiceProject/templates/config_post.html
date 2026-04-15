@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音测试web平台 | 测试配置</title>
+</head>
+
+<body>
+    <div id="top">
+        <nav>
+            <a href="index"> 首页 </a>
+            <a href="upload"> 上传数据集 </a>
+            <a href="config_page"> 测试配置 </a>
+            <a href="history_results "> 历史结果 </a>
+        </nav>
+    </div>
+
+    <h1>测试配置页</h1>
+    <h3>目前已上传{{num}}条数据集</h3>
+    <hr>
+    <div id="myform">
+        <form method="post">
+            {{ form.csrf_token() }}
+            {{ form.number.label }} {{ form.number }}
+            {{ form.round_test.label }} {{ form.round_test }}
+            {{ form.kind.label }} {{ form.kind }}
+            {{ form.submit }}
+        </form>
+    </div>
+
+    <ul>
+        <li>
+            <H3> 识别信息 </H3>
+            <p> 本次识别的模型是：<b>{{ model }} </b> </p>
+            <p> 本次识别的源文件 </p>
+            <ul>
+                <table border="0">
+                    {% for f in files %}
+                    <tr>
+                        <td><b>{{ f }}</b></td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </ul>
+        </li>
+        <li>
+            <h3>识别结果</h3>
+            <div style="height:450px;width:1100px;overflow:auto;white-space: nowrap;background:#EEEEEE;">
+                <ul>
+                    {% if n == 0 %}
+                    <h4> <span style="color:red"> {{ "当前没有识别记录！" }} </span></h4>
+                    {% endif %}
+                    {% for i in range(n) %}
+                    <li>{{ "第{}次识别结果".format(i+1) }}</li>
+                    <ul>
+                        <li> 识别内容</li>
+                        <table border="1">
+                            <tr>
+                                <td> 识别文件</td>
+                                {% for key in ans[i][0] %}
+                                <td> {{ key }}</td>
+                                {%endfor%}
+                            </tr>
+                            <tr>
+                                <td> 识别内容</td>
+                                {% for key in ans[i][0] %}
+                                <td> {{ ans[i][0][key] }}</td>
+                                {%endfor%}
+                            </tr>
+                        </table>
+
+                        <li> 识别结果</li>
+                        <table border="1">
+                            <tr>
+                                <td> 属性</td>
+                                {% for key in ans[i][1] %}
+                                <td> {{ key }}</td>
+                                {%endfor%}
+                            </tr>
+                            <tr>
+                                <td> 值 </td>
+                                {% for key in ans[i][1] %}
+                                <td> {{ ans[i][1][key] }}</td>
+                                {%endfor%}
+                            </tr>
+                        </table>
+                    </ul>
+                    <br>
+                    {% endfor %}
+                </ul>
+            </div>
+        <li>
+            <h3> 识别统计 </h3>
+            <ul>
+                <li> 本次识别共{{ stats['识别次数'] }} 次</li>
+                <li>本次平均识别率{{stats['平均识别率']}}</li>
+                <li>
+                    最高纪录
+                    <ul>
+                        <li>识别内容
+                            <table border="1">
+                                <tr>
+                                    <td>识别文件</td>
+                                    {% for key in stats['最高纪录'][0] %}
+                                    <td> {{ key }} </td>
+                                    {% endfor %}
+                                </tr>
+                                <tr>
+                                    <td>识别内容</td>
+                                    {% for key in stats['最高纪录'][0] %}
+                                    <td> {{ stats['最高纪录'][0][key] }} </td>
+                                    {% endfor %}
+                                </tr>
+                            </table>
+                        </li>
+                        <li>识别结果
+                            <table border="1">
+                                <tr>
+                                    <td>识别文件</td>
+                                    {% for key in stats['最高纪录'][1] %}
+                                    <td> {{ key }} </td>
+                                    {% endfor %}
+                                </tr>
+                                <tr>
+                                    <td>识别内容</td>
+                                    {% for key in stats['最高纪录'][1] %}
+                                    <td> {{ stats['最高纪录'][1][key] }} </td>
+                                    {% endfor %}
+                                </tr>
+                            </table>
+                        </li>
+                    </ul>
+                <li>单词识别频率
+                    <table border="1">
+                        <tr>
+                            <td> 单词</td>
+                            {% for t in stats['单词识别频率'] %}
+                            <td> {{ t[0] }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <td> 频率</td>
+                            {% for t in stats['单词识别频率'] %}
+                            <td> {{ t[1] }}</td>
+                            {% endfor %}
+                        </tr>
+                    </table>
+                </li>
+        </li>
+    </ul>
+
+</body>
+
+</html>

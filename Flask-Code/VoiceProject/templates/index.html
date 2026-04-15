@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>语音测试web平台 | 首页</title>
+    <link rel="stylesheet" type="text/css" href="index.css" />
+    <style>
+        body {
+            background-color: #f1f4f9;
+        }
+
+        /* 顶部装饰 */
+        #top {
+            width: 100%;
+            height: 50px;
+            background: skyblue;
+        }
+
+        /* 成果展示div */
+        #results_show {
+            margin-top: 0.5%;
+            width: 33%;
+            float: right;
+            background: #FFCCCC;
+            margin-right: 1%;
+            margin-left: 1%;
+        }
+
+        /* 历史记录div */
+        #historical_record {
+            margin-top: 0.5%;
+            height: 611.218px;
+            width: 64%;
+            background: #FFCCCC;
+            float: right;
+            margin-left: 1%;
+        }
+
+        /* 历史结果记录输出滚条div */
+        #record {
+            height: 450px;
+            overflow: scroll;
+            white-space: nowrap;
+            margin: 10px;
+            background: #EEEEEE;
+        }
+
+        /* 统计部分 */
+        #statistical {
+            background: #CCFFFF;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="top">
+        <nav>
+            <a href="index"> 首页 </a>
+            <a href="upload"> 数据集管理 </a>
+            <a href="config_page"> 测试配置 </a>
+            <a href="history_results "> 历史结果 </a>
+        </nav>
+    </div>
+
+    <h1> <span style="color:red"> 登陆成功，欢迎使用 基于特定人语音识别测试Web平台！ </span></h1>
+
+
+    <div id="results_show">
+        <h3> 成果展示 </h3>
+        <ul>
+            <li>
+                <h4>源文件</h4>
+            </li>
+            <table border="0">
+                {% for j in f %}
+                <tr>
+                    <td><b>{{ j }}</b></td>
+                    <td> <a href="{{ url_for('show_play', filename=j)}}"> 播放 </a> </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <li>
+                <h4>识别内容</h4>
+            </li>
+            <table border="1">
+                <tr>
+                    <td> 识别文件 </td>
+                    {% for key in ans[0] %}
+                    <td> {{ key }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td> 识别内容 </td>
+                    {% for key in ans[0] %}
+                    <td> {{ ans[0][key] }}</td>
+                    {% endfor %}
+                </tr>
+            </table>
+
+            <li>
+                <h4> 识别结果：</h4>
+            </li>
+            <table border="1">
+                <tr>
+                    <td> 属性 </td>
+                    {% for key in ans[1] %}
+                    <td> {{ key }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td> 值 </td>
+                    {% for key in ans[1] %}
+                    <td> {{ ans[1][key] }}</td>
+                    {% endfor %}
+                </tr>
+            </table>
+        </ul>
+    </div>
+
+    <div id="historical_record">
+        <h3> 历史记录 </h3>
+        <div id="record">
+            <ul>
+                {% if n == 0 %}
+                <h4> <span style="color:red"> {{ "当前没有识别记录！" }} </span></h4>
+                {% endif %}
+                {% for i in range(n) %}
+                <li>{{ "第{}次识别结果".format(i+1) }}</li>
+                <ul>
+                    <li> 识别内容</li>
+                    {{ ls[i][0] }}
+                    <li> 识别结果</li>
+                    {{ ls[i][1] }}
+                </ul>
+                <br>
+                {% endfor %}
+            </ul>
+        </div>
+        <ul>
+            <li>
+                <b> <span style="color:red"> 成果展示识别内容不计入数据库 </span></b>
+            </li>
+            <li>
+                <b> <span style="color:red"> 刷新或播放文件即可重新识别，记录数据。 </span></b>
+            </li>
+            <li>
+                <b> <span style="color:red"> 仅保存最新的10条历史结果。 </span></b>
+            </li>
+        </ul>
+    </div>
+
+
+
+    <div id="statistical">
+        <ul>
+            <li>
+                <b>平均识别率：{{ s }}</b>
+            </li>
+            <li>
+                <h3>最高纪录</h3>
+                <ul>
+                    <li> 识别内容</li>
+                    <table border="1">
+                        <tr>
+                            <td> 识别文件</td>
+                            {% for key in sort[0] %}
+                            <td> {{ key }}</td>
+                            {%endfor%}
+                        </tr>
+                        <tr>
+                            <td> 识别内容</td>
+                            {% for key in sort[0] %}
+                            <td> {{ sort[0][key] }}</td>
+                            {%endfor%}
+                        </tr>
+                    </table>
+                    <li> 识别结果</li>
+                    <table border="1">
+                        <tr>
+                            <td> 识别文件</td>
+                            {% for key in sort[1] %}
+                            <td> {{ key }}</td>
+                            {%endfor%}
+                        </tr>
+                        <tr>
+                            <td> 识别内容</td>
+                            {% for key in sort[1] %}
+                            <td> {{ sort[1][key] }}</td>
+                            {%endfor%}
+                        </tr>
+                    </table>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <li>去使用点击<a href="upload"> 管理数据集 </a></li>
+
+</body>
+
+</html>

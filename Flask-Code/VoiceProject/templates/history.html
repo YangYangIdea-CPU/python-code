@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>语音测试web平台 | 历史识别</title>
+</head>
+
+<body>
+    <div id="top">
+        <nav>
+            <a href="index"> 首页 </a>
+            <a href="upload"> 上传数据集 </a>
+            <a href="config_page"> 测试配置 </a>
+            <a href="history_results "> 历史结果 </a>
+        </nav>
+    </div>
+    <h1> 历史识别记录</h1>
+    <b>已有{{num}}条记录</b>
+    <hr>
+    <table>
+        <tr>
+            <td> 序号 </td>
+            <td> 识别文件 </td>
+            <td> 操作 </td>
+        </tr>
+        {%for message in get_flashed_messages()%}
+            <tr>
+                <td> {{message[0]}} </td>
+                <td> {{message[1]}} </td>
+                <td> <a href="{{ url_for('detail', sequence=message[0])}}">查看</a></td>        
+            </tr>
+        {%endfor%}
+    </table>
+
+</body>
+
+</html>

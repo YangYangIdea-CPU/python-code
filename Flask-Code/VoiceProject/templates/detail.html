@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>查看详情</title>
+</head>
+
+<body>
+    <b> 正在查看{{ title }}的识别详情</b>
+    <hr>
+    <ul>
+        <li>
+            <h3> 识别文件 </h3>
+            <p> 本次识别的模型是：<b>{{ message_part['识别模型'] }} </b> </p>
+            <p> 共识别文件：<b>{{ message_part['文件数量'] }}个</p>
+            <p> 本次识别的源文件 </p>
+            <ul>
+                <table>
+                    {% for f in message_part['源文件'] %}
+                    <tr>
+                        <td><b>{{f}}</b></td>
+                        <td><a href="{{ url_for('detail_play', filename=f )}}"> 播放 </a></td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </ul>
+        </li>
+
+
+        <li>
+            <h3> 识别结果 </h3>
+            <table border="1">
+                <tr>
+                    <td></td>
+                    {% for f in contentls_part["源文件"] %}
+                    <td> {{f}}</td>
+                    {%endfor%}
+                </tr>
+                <tr>
+                    {% for i in range(contentls_part["数量"]) %}
+                    <td> {{ "第{}次".format(i+1) }} </td>
+                    {% for l in contentls_part["识别内容"][i] %}
+                    <td> {{l}} </td>
+                    {%endfor%}
+                </tr>
+                {%endfor%}
+            </table>
+        </li>
+
+
+        <li>
+            <h3> 识别统计 </h3>
+        </li>
+        <ul>
+            <p> 本次识别共{{ stats['识别次数'] }}次</p>
+            <p>本次平均识别率{{ stats['平均识别率'] }}</p>
+            <li> 最高纪录
+                <ul>
+                    <li>识别内容
+                        <table border="1">
+                            <tr>
+                                <td>识别文件</td>
+                                {% for key in stats['最高纪录'][0] %}
+                                <td> {{ key }} </td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <td>识别内容</td>
+                                {% for key in stats['最高纪录'][0] %}
+                                <td> {{ stats['最高纪录'][0][key] }} </td>
+                                {% endfor %}
+                            </tr>
+                        </table>
+                    </li>
+
+                    <li>识别属性
+                        <table border="1">
+                            <tr>
+                                <td>识别文件</td>
+                                {% for key in stats['最高纪录'][1] %}
+                                <td> {{ key }} </td>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <td>识别内容</td>
+                                {% for key in stats['最高纪录'][1] %}
+                                <td> {{ stats['最高纪录'][1][key] }} </td>
+                                {% endfor %}
+                            </tr>
+                        </table>
+                    </li>
+
+                </ul>
+
+
+            </li>
+
+            <li> 单词识别频率
+                <table border="1">
+                    <tr>
+                        <td> 单词</td>
+                        {% for t in stats['单词识别频率'] %}
+                        <td> {{ t[0] }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td> 频率</td>
+                        {% for t in stats['单词识别频率'] %}
+                        <td> {{ t[1] }}</td>
+                        {% endfor %}
+                    </tr>
+                </table>
+
+            </li>
+        </ul>
+
+</body>
+
+</html>
